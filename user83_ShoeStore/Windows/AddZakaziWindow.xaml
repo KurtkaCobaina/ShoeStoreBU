@@ -1,0 +1,58 @@
+﻿<Window x:Class="user83_ShoeStore.Windows.AddZakaziWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:user83_ShoeStore.Windows"
+        mc:Ignorable="d"
+        Title="AddZakaziWindow" Height="450" Width="800" MinHeight="420" MinWidth="770" MaxHeight="480" MaxWidth="830" WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="4*"/>
+        </Grid.ColumnDefinitions>
+        <Grid  Grid.Column="0" Style="{StaticResource SecondaryBackGround}">
+            <StackPanel  VerticalAlignment="Top" HorizontalAlignment="Center" Margin="10,20,10,0">
+                <Image Source="/Assets/Icon.png" Width="30"/>
+                <Label x:Name="FIOLabel" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                <Label Content="Окно добавления" FontSize="24"/>
+                <Label Content="Заказов" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <Button Content="Назад" x:Name="BackButton" Click="BackButton_Click"/>
+                <Button Content="Добавить" x:Name="AddButton" Margin="0,10,0,0" Click="AddButton_Click"/>
+            </StackPanel>
+        </Grid>
+        <Grid  Grid.Column="1" Style="{StaticResource PrimaryBackGround}">
+            <StackPanel  VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Label Content="Добавить новый заказ" FontSize="24" HorizontalAlignment="Center"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Width="200" Margin="10,0,10,0">
+                        <Label Content="Дата заказа"/>
+                        <DatePicker x:Name="OrderDateDatePicker"/>
+                        <Label Content="Дата отправки"/>
+                        <DatePicker x:Name="SentDateDatePicker"/>
+                        <Label Content="Код получения"/>
+                        <TextBox x:Name="ReciveCodeTextBox"/>
+
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Width="200"  Margin="10,0,10,0">
+                        <Label Content="Пункт выдачи" />
+                        <ComboBox x:Name="PunktCombobox" DisplayMemberPath="Adress" SelectedItem="Adress"/>
+                        <Label Content="Клиент"  />
+                        <ComboBox x:Name="ClientCombobox" DisplayMemberPath="FIO" SelectedItem="FIO" />
+                        <Label Content="Статус" />
+                        <ComboBox x:Name="StatusCombobox" DisplayMemberPath="Status" SelectedItem="Status" />
+
+                    </StackPanel>
+                </Grid>
+
+
+            </StackPanel>
+        </Grid>
+        
+        
+    </Grid>
+</Window>

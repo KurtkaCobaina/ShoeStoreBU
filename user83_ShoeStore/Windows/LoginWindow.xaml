@@ -1,0 +1,23 @@
+﻿<Window x:Class="user83_ShoeStore.Windows.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:user83_ShoeStore.Windows"
+        mc:Ignorable="d"
+        Title="LoginWindow" Height="350" Width="400" MinHeight="320" MinWidth="370" MaxHeight="380" MaxWidth="430"  WindowStartupLocation="CenterScreen">
+    <Grid Style="{StaticResource PrimaryBackGround}">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Image Source="/Assets/Icon.png" Width="30"/>
+            <Label Content="Авторизация" FontSize="36"/>
+            <Label Content="Логин"/>
+            <TextBox x:Name="LoginTextBox"/>
+            <Label Content="Пароль"/>
+            <PasswordBox x:Name="PasswordPasswordBox"/>
+            <Label Content="Роль"/>
+            <ComboBox x:Name="RoleCombobox" DisplayMemberPath="Rol" SelectedItem="Rol"/>
+            <Button Content="Войти" Margin="0,10,0,0" x:Name="LoginButton" Click="LoginButton_Click"/>
+            <Button Content="Войти как гость" Margin="0,10,0,0" x:Name="GuestButton" Click="GuestButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

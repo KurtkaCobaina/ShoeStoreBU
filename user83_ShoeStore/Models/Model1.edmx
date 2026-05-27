@@ -1,0 +1,802 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ShoeStoreBUModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Kategoriya">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Kategoriya" Type="nvarchar" MaxLength="400" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Polzovateli">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="FIO" Type="nvarchar" MaxLength="600" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="600" Nullable="false" />
+          <Property Name="Parol" Type="nvarchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Polzovateli_Roli">
+          <Key>
+            <PropertyRef Name="Id_Polzovatelya" />
+            <PropertyRef Name="Id_Roli" />
+          </Key>
+          <Property Name="Id_Polzovatelya" Type="int" Nullable="false" />
+          <Property Name="Id_Roli" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Postavchiki">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie_Postavchika" Type="nvarchar" MaxLength="400" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Proizvoditel">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie_Proizvoditelya" Type="nvarchar" MaxLength="400" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Punkti_Vidachi">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Adress" Type="nvarchar" MaxLength="400" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Roli">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Rol" Type="nvarchar" MaxLength="400" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Status_Zakaza">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Status" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Tip">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie_Tipa" Type="nvarchar" MaxLength="400" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="Artikul" />
+          </Key>
+          <Property Name="Artikul" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Id_Tip" Type="int" Nullable="false" />
+          <Property Name="Edenica_Izmereniya" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="Cena" Type="int" Nullable="false" />
+          <Property Name="Id_Postavchika" Type="int" Nullable="false" />
+          <Property Name="Id_Proizvoditelya" Type="int" Nullable="false" />
+          <Property Name="Id_Kategorii" Type="int" Nullable="false" />
+          <Property Name="Deistvuyuchaya_Skidka" Type="int" Nullable="false" />
+          <Property Name="Kolichestvo_na_Skalde" Type="int" Nullable="false" />
+          <Property Name="Opisanie_Tovara" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Foto" Type="nvarchar" MaxLength="4000" />
+        </EntityType>
+        <EntityType Name="Zakaz">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Data_Zakaza" Type="date" Nullable="false" />
+          <Property Name="Data_Dostavki" Type="date" Nullable="false" />
+          <Property Name="Id_Punkt_Vidachi" Type="int" Nullable="false" />
+          <Property Name="Id_Client" Type="int" Nullable="false" />
+          <Property Name="Kod_Polucheniya" Type="int" Nullable="false" />
+          <Property Name="Id_Status_Zakaza" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Zakazi_Tovari">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Id_Zakaza" Type="int" Nullable="false" />
+          <Property Name="Artikul" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Kolichestvo" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_Polzovateli_Roli_Polzovateli">
+          <End Role="Polzovateli" Type="Self.Polzovateli" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Polzovateli_Roli" Type="Self.Polzovateli_Roli" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Polzovateli">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Polzovateli_Roli">
+              <PropertyRef Name="Id_Polzovatelya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Polzovateli_Roli_Roli">
+          <End Role="Roli" Type="Self.Roli" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Polzovateli_Roli" Type="Self.Polzovateli_Roli" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roli">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Polzovateli_Roli">
+              <PropertyRef Name="Id_Roli" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Kategoriya">
+          <End Role="Kategoriya" Type="Self.Kategoriya" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kategoriya">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Kategorii" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Postavchiki">
+          <End Role="Postavchiki" Type="Self.Postavchiki" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Postavchiki">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Postavchika" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Proizvoditel">
+          <End Role="Proizvoditel" Type="Self.Proizvoditel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proizvoditel">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Proizvoditelya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Tip">
+          <End Role="Tip" Type="Self.Tip" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tip">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Tip" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Polzovateli">
+          <End Role="Polzovateli" Type="Self.Polzovateli" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Polzovateli">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_Client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Punkti_Vidachi">
+          <End Role="Punkti_Vidachi" Type="Self.Punkti_Vidachi" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Punkti_Vidachi">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_Punkt_Vidachi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Status_Zakaza">
+          <End Role="Status_Zakaza" Type="Self.Status_Zakaza" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status_Zakaza">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_Status_Zakaza" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_Tovari_Tovar">
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakazi_Tovari" Type="Self.Zakazi_Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tovar">
+              <PropertyRef Name="Artikul" />
+            </Principal>
+            <Dependent Role="Zakazi_Tovari">
+              <PropertyRef Name="Artikul" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_Tovari_Zakaz">
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakazi_Tovari" Type="Self.Zakazi_Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakaz">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakazi_Tovari">
+              <PropertyRef Name="Id_Zakaza" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ShoeStoreBUModelContainer">
+          <EntitySet Name="Kategoriya" EntityType="Self.Kategoriya" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Polzovateli" EntityType="Self.Polzovateli" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Polzovateli_Roli" EntityType="Self.Polzovateli_Roli" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Postavchiki" EntityType="Self.Postavchiki" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Proizvoditel" EntityType="Self.Proizvoditel" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Punkti_Vidachi" EntityType="Self.Punkti_Vidachi" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roli" EntityType="Self.Roli" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Status_Zakaza" EntityType="Self.Status_Zakaza" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tip" EntityType="Self.Tip" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zakaz" EntityType="Self.Zakaz" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Zakazi_Tovari" EntityType="Self.Zakazi_Tovari" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Polzovateli_Roli_Polzovateli" Association="Self.FK_Polzovateli_Roli_Polzovateli">
+            <End Role="Polzovateli" EntitySet="Polzovateli" />
+            <End Role="Polzovateli_Roli" EntitySet="Polzovateli_Roli" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Polzovateli_Roli_Roli" Association="Self.FK_Polzovateli_Roli_Roli">
+            <End Role="Roli" EntitySet="Roli" />
+            <End Role="Polzovateli_Roli" EntitySet="Polzovateli_Roli" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Kategoriya" Association="Self.FK_Tovar_Kategoriya">
+            <End Role="Kategoriya" EntitySet="Kategoriya" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Postavchiki" Association="Self.FK_Tovar_Postavchiki">
+            <End Role="Postavchiki" EntitySet="Postavchiki" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Proizvoditel" Association="Self.FK_Tovar_Proizvoditel">
+            <End Role="Proizvoditel" EntitySet="Proizvoditel" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Tip" Association="Self.FK_Tovar_Tip">
+            <End Role="Tip" EntitySet="Tip" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Polzovateli" Association="Self.FK_Zakaz_Polzovateli">
+            <End Role="Polzovateli" EntitySet="Polzovateli" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Punkti_Vidachi" Association="Self.FK_Zakaz_Punkti_Vidachi">
+            <End Role="Punkti_Vidachi" EntitySet="Punkti_Vidachi" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Status_Zakaza" Association="Self.FK_Zakaz_Status_Zakaza">
+            <End Role="Status_Zakaza" EntitySet="Status_Zakaza" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_Tovari_Tovar" Association="Self.FK_Zakazi_Tovari_Tovar">
+            <End Role="Tovar" EntitySet="Tovar" />
+            <End Role="Zakazi_Tovari" EntitySet="Zakazi_Tovari" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_Tovari_Zakaz" Association="Self.FK_Zakazi_Tovari_Zakaz">
+            <End Role="Zakaz" EntitySet="Zakaz" />
+            <End Role="Zakazi_Tovari" EntitySet="Zakazi_Tovari" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ShoeStoreBUModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Kategoriya">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Kategoriya1" Type="String" MaxLength="400" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_Kategoriya" FromRole="Kategoriya" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="Polzovateli">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="FIO" Type="String" MaxLength="600" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Login" Type="String" MaxLength="600" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Parol" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_Zakaz_Polzovateli" FromRole="Polzovateli" ToRole="Zakaz" />
+          <NavigationProperty Name="Roli" Relationship="Self.Polzovateli_Roli" FromRole="Polzovateli" ToRole="Roli" />
+        </EntityType>
+        <EntityType Name="Postavchiki">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie_Postavchika" Type="String" MaxLength="400" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_Postavchiki" FromRole="Postavchiki" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="Proizvoditel">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie_Proizvoditelya" Type="String" MaxLength="400" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_Proizvoditel" FromRole="Proizvoditel" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="Punkti_Vidachi">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Adress" Type="String" MaxLength="400" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_Zakaz_Punkti_Vidachi" FromRole="Punkti_Vidachi" ToRole="Zakaz" />
+        </EntityType>
+        <EntityType Name="Roli">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Rol" Type="String" MaxLength="400" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Polzovateli" Relationship="Self.Polzovateli_Roli" FromRole="Roli" ToRole="Polzovateli" />
+        </EntityType>
+        <EntityType Name="Status_Zakaza">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Status" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_Zakaz_Status_Zakaza" FromRole="Status_Zakaza" ToRole="Zakaz" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Tip">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie_Tipa" Type="String" MaxLength="400" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Tovar_Tip" FromRole="Tip" ToRole="Tovar" />
+        </EntityType>
+        <EntityType Name="Tovar">
+          <Key>
+            <PropertyRef Name="Artikul" />
+          </Key>
+          <Property Name="Artikul" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Id_Tip" Type="Int32" Nullable="false" />
+          <Property Name="Edenica_Izmereniya" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Cena" Type="Int32" Nullable="false" />
+          <Property Name="Id_Postavchika" Type="Int32" Nullable="false" />
+          <Property Name="Id_Proizvoditelya" Type="Int32" Nullable="false" />
+          <Property Name="Id_Kategorii" Type="Int32" Nullable="false" />
+          <Property Name="Deistvuyuchaya_Skidka" Type="Int32" Nullable="false" />
+          <Property Name="Kolichestvo_na_Skalde" Type="Int32" Nullable="false" />
+          <Property Name="Opisanie_Tovara" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Foto" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Kategoriya" Relationship="Self.FK_Tovar_Kategoriya" FromRole="Tovar" ToRole="Kategoriya" />
+          <NavigationProperty Name="Postavchiki" Relationship="Self.FK_Tovar_Postavchiki" FromRole="Tovar" ToRole="Postavchiki" />
+          <NavigationProperty Name="Proizvoditel" Relationship="Self.FK_Tovar_Proizvoditel" FromRole="Tovar" ToRole="Proizvoditel" />
+          <NavigationProperty Name="Tip" Relationship="Self.FK_Tovar_Tip" FromRole="Tovar" ToRole="Tip" />
+          <NavigationProperty Name="Zakazi_Tovari" Relationship="Self.FK_Zakazi_Tovari_Tovar" FromRole="Tovar" ToRole="Zakazi_Tovari" />
+        </EntityType>
+        <EntityType Name="Zakaz">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Data_Zakaza" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Data_Dostavki" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Id_Punkt_Vidachi" Type="Int32" Nullable="false" />
+          <Property Name="Id_Client" Type="Int32" Nullable="false" />
+          <Property Name="Kod_Polucheniya" Type="Int32" Nullable="false" />
+          <Property Name="Id_Status_Zakaza" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Polzovateli" Relationship="Self.FK_Zakaz_Polzovateli" FromRole="Zakaz" ToRole="Polzovateli" />
+          <NavigationProperty Name="Punkti_Vidachi" Relationship="Self.FK_Zakaz_Punkti_Vidachi" FromRole="Zakaz" ToRole="Punkti_Vidachi" />
+          <NavigationProperty Name="Status_Zakaza" Relationship="Self.FK_Zakaz_Status_Zakaza" FromRole="Zakaz" ToRole="Status_Zakaza" />
+          <NavigationProperty Name="Zakazi_Tovari" Relationship="Self.FK_Zakazi_Tovari_Zakaz" FromRole="Zakaz" ToRole="Zakazi_Tovari" />
+        </EntityType>
+        <EntityType Name="Zakazi_Tovari">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Id_Zakaza" Type="Int32" Nullable="false" />
+          <Property Name="Artikul" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Kolichestvo" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Tovar" Relationship="Self.FK_Zakazi_Tovari_Tovar" FromRole="Zakazi_Tovari" ToRole="Tovar" />
+          <NavigationProperty Name="Zakaz" Relationship="Self.FK_Zakazi_Tovari_Zakaz" FromRole="Zakazi_Tovari" ToRole="Zakaz" />
+        </EntityType>
+        <Association Name="FK_Tovar_Kategoriya">
+          <End Role="Kategoriya" Type="Self.Kategoriya" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Kategoriya">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Kategorii" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Polzovateli">
+          <End Role="Polzovateli" Type="Self.Polzovateli" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Polzovateli">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_Client" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Postavchiki">
+          <End Role="Postavchiki" Type="Self.Postavchiki" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Postavchiki">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Postavchika" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Proizvoditel">
+          <End Role="Proizvoditel" Type="Self.Proizvoditel" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Proizvoditel">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Proizvoditelya" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Punkti_Vidachi">
+          <End Role="Punkti_Vidachi" Type="Self.Punkti_Vidachi" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Punkti_Vidachi">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_Punkt_Vidachi" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakaz_Status_Zakaza">
+          <End Role="Status_Zakaza" Type="Self.Status_Zakaza" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Status_Zakaza">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakaz">
+              <PropertyRef Name="Id_Status_Zakaza" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Tovar_Tip">
+          <End Role="Tip" Type="Self.Tip" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tip">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Tovar">
+              <PropertyRef Name="Id_Tip" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_Tovari_Tovar">
+          <End Role="Tovar" Type="Self.Tovar" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakazi_Tovari" Type="Self.Zakazi_Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tovar">
+              <PropertyRef Name="Artikul" />
+            </Principal>
+            <Dependent Role="Zakazi_Tovari">
+              <PropertyRef Name="Artikul" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Zakazi_Tovari_Zakaz">
+          <End Role="Zakaz" Type="Self.Zakaz" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Zakazi_Tovari" Type="Self.Zakazi_Tovari" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Zakaz">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Zakazi_Tovari">
+              <PropertyRef Name="Id_Zakaza" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="Polzovateli_Roli">
+          <End Role="Polzovateli" Type="Self.Polzovateli" Multiplicity="*" />
+          <End Role="Roli" Type="Self.Roli" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="ShoeStoreBUEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Kategoriya" EntityType="Self.Kategoriya" />
+          <EntitySet Name="Polzovateli" EntityType="Self.Polzovateli" />
+          <EntitySet Name="Postavchiki" EntityType="Self.Postavchiki" />
+          <EntitySet Name="Proizvoditel" EntityType="Self.Proizvoditel" />
+          <EntitySet Name="Punkti_Vidachi" EntityType="Self.Punkti_Vidachi" />
+          <EntitySet Name="Roli" EntityType="Self.Roli" />
+          <EntitySet Name="Status_Zakaza" EntityType="Self.Status_Zakaza" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Tip" EntityType="Self.Tip" />
+          <EntitySet Name="Tovar" EntityType="Self.Tovar" />
+          <EntitySet Name="Zakaz" EntityType="Self.Zakaz" />
+          <EntitySet Name="Zakazi_Tovari" EntityType="Self.Zakazi_Tovari" />
+          <AssociationSet Name="FK_Tovar_Kategoriya" Association="Self.FK_Tovar_Kategoriya">
+            <End Role="Kategoriya" EntitySet="Kategoriya" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Polzovateli" Association="Self.FK_Zakaz_Polzovateli">
+            <End Role="Polzovateli" EntitySet="Polzovateli" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Postavchiki" Association="Self.FK_Tovar_Postavchiki">
+            <End Role="Postavchiki" EntitySet="Postavchiki" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Proizvoditel" Association="Self.FK_Tovar_Proizvoditel">
+            <End Role="Proizvoditel" EntitySet="Proizvoditel" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Punkti_Vidachi" Association="Self.FK_Zakaz_Punkti_Vidachi">
+            <End Role="Punkti_Vidachi" EntitySet="Punkti_Vidachi" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakaz_Status_Zakaza" Association="Self.FK_Zakaz_Status_Zakaza">
+            <End Role="Status_Zakaza" EntitySet="Status_Zakaza" />
+            <End Role="Zakaz" EntitySet="Zakaz" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Tovar_Tip" Association="Self.FK_Tovar_Tip">
+            <End Role="Tip" EntitySet="Tip" />
+            <End Role="Tovar" EntitySet="Tovar" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_Tovari_Tovar" Association="Self.FK_Zakazi_Tovari_Tovar">
+            <End Role="Tovar" EntitySet="Tovar" />
+            <End Role="Zakazi_Tovari" EntitySet="Zakazi_Tovari" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Zakazi_Tovari_Zakaz" Association="Self.FK_Zakazi_Tovari_Zakaz">
+            <End Role="Zakaz" EntitySet="Zakaz" />
+            <End Role="Zakazi_Tovari" EntitySet="Zakazi_Tovari" />
+          </AssociationSet>
+          <AssociationSet Name="Polzovateli_Roli" Association="Self.Polzovateli_Roli">
+            <End Role="Polzovateli" EntitySet="Polzovateli" />
+            <End Role="Roli" EntitySet="Roli" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ShoeStoreBUModelContainer" CdmEntityContainer="ShoeStoreBUEntities">
+          <EntitySetMapping Name="Kategoriya">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Kategoriya">
+              <MappingFragment StoreEntitySet="Kategoriya">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Kategoriya1" ColumnName="Kategoriya" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Polzovateli">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Polzovateli">
+              <MappingFragment StoreEntitySet="Polzovateli">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="FIO" ColumnName="FIO" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Parol" ColumnName="Parol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Postavchiki">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Postavchiki">
+              <MappingFragment StoreEntitySet="Postavchiki">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nazvanie_Postavchika" ColumnName="Nazvanie_Postavchika" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Proizvoditel">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Proizvoditel">
+              <MappingFragment StoreEntitySet="Proizvoditel">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nazvanie_Proizvoditelya" ColumnName="Nazvanie_Proizvoditelya" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Punkti_Vidachi">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Punkti_Vidachi">
+              <MappingFragment StoreEntitySet="Punkti_Vidachi">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Adress" ColumnName="Adress" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roli">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Roli">
+              <MappingFragment StoreEntitySet="Roli">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Rol" ColumnName="Rol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Status_Zakaza">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Status_Zakaza">
+              <MappingFragment StoreEntitySet="Status_Zakaza">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tip">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Tip">
+              <MappingFragment StoreEntitySet="Tip">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nazvanie_Tipa" ColumnName="Nazvanie_Tipa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tovar">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Tovar">
+              <MappingFragment StoreEntitySet="Tovar">
+                <ScalarProperty Name="Artikul" ColumnName="Artikul" />
+                <ScalarProperty Name="Id_Tip" ColumnName="Id_Tip" />
+                <ScalarProperty Name="Edenica_Izmereniya" ColumnName="Edenica_Izmereniya" />
+                <ScalarProperty Name="Cena" ColumnName="Cena" />
+                <ScalarProperty Name="Id_Postavchika" ColumnName="Id_Postavchika" />
+                <ScalarProperty Name="Id_Proizvoditelya" ColumnName="Id_Proizvoditelya" />
+                <ScalarProperty Name="Id_Kategorii" ColumnName="Id_Kategorii" />
+                <ScalarProperty Name="Deistvuyuchaya_Skidka" ColumnName="Deistvuyuchaya_Skidka" />
+                <ScalarProperty Name="Kolichestvo_na_Skalde" ColumnName="Kolichestvo_na_Skalde" />
+                <ScalarProperty Name="Opisanie_Tovara" ColumnName="Opisanie_Tovara" />
+                <ScalarProperty Name="Foto" ColumnName="Foto" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zakaz">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Zakaz">
+              <MappingFragment StoreEntitySet="Zakaz">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Data_Zakaza" ColumnName="Data_Zakaza" />
+                <ScalarProperty Name="Data_Dostavki" ColumnName="Data_Dostavki" />
+                <ScalarProperty Name="Id_Punkt_Vidachi" ColumnName="Id_Punkt_Vidachi" />
+                <ScalarProperty Name="Id_Client" ColumnName="Id_Client" />
+                <ScalarProperty Name="Kod_Polucheniya" ColumnName="Kod_Polucheniya" />
+                <ScalarProperty Name="Id_Status_Zakaza" ColumnName="Id_Status_Zakaza" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Zakazi_Tovari">
+            <EntityTypeMapping TypeName="ShoeStoreBUModel.Zakazi_Tovari">
+              <MappingFragment StoreEntitySet="Zakazi_Tovari">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Id_Zakaza" ColumnName="Id_Zakaza" />
+                <ScalarProperty Name="Artikul" ColumnName="Artikul" />
+                <ScalarProperty Name="Kolichestvo" ColumnName="Kolichestvo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="Polzovateli_Roli" TypeName="ShoeStoreBUModel.Polzovateli_Roli" StoreEntitySet="Polzovateli_Roli">
+            <EndProperty Name="Polzovateli">
+              <ScalarProperty Name="Id" ColumnName="Id_Polzovatelya" />
+            </EndProperty>
+            <EndProperty Name="Roli">
+              <ScalarProperty Name="Id" ColumnName="Id_Roli" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
